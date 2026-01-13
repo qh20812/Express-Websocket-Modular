@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập nhật sản phẩm</title>
+    <link rel="stylesheet" href="../../components/navbar.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/app/users/" class="navbar-brand">
+                🏢 Dashboard
+            </a>
+            
+            <button class="navbar-toggle" id="navbarToggle">
+                ☰
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="/app/users/" class="navbar-link">
+                        👥 Người dùng
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="/app/products/" class="navbar-link">
+                        📦 Sản phẩm
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="/app/chat/" class="navbar-link">
+                        💬 Chat
+                    </a>
+                </li>
+                <div class="navbar-divider"></div>
+                <li class="navbar-item">
+                    <div class="navbar-user" id="navbarUser">
+                        👤 Loading...
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>📝 Cập nhật sản phẩm</h1>
+            <button id="backBtn" class="btn-back">← Quay lại</button>
+        </header>
+
+        <div id="loading" class="loading">Đang tải dữ liệu...</div>
+        <div id="error" class="error" style="display: none;"></div>
+        <div id="success" class="success" style="display: none;"></div>
+
+        <div id="formContainer" class="form-container" style="display: none;">
+            <form id="updateForm">
+                <div class="form-group">
+                    <label for="productId">ID sản phẩm</label>
+                    <input 
+                        type="text" 
+                        id="productId" 
+                        class="form-input" 
+                        disabled
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input 
+                        type="text" 
+                        id="sku" 
+                        class="form-input" 
+                        disabled
+                    />
+                    <div class="form-hint">SKU không thể thay đổi</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Tên sản phẩm <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        class="form-input" 
+                        placeholder="Nhập tên sản phẩm"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Mô tả <span class="required">*</span></label>
+                    <textarea 
+                        id="description" 
+                        class="form-input" 
+                        rows="4"
+                        placeholder="Nhập mô tả sản phẩm"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Giá <span class="required">*</span></label>
+                        <input 
+                            type="number" 
+                            id="price" 
+                            class="form-input" 
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="currency">Tiền tệ <span class="required">*</span></label>
+                        <select id="currency" class="form-input" required>
+                            <option value="VND">VND - Việt Nam Đồng</option>
+                            <option value="USD">USD - US Dollar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Danh mục <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="category" 
+                            class="form-input" 
+                            placeholder="Nhập danh mục"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Trạng thái <span class="required">*</span></label>
+                        <select id="status" class="form-input" required>
+                            <option value="active">Đang bán</option>
+                            <option value="inactive">Ngừng bán</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags <span class="optional">(Ngăn cách bằng dấu phẩy)</span></label>
+                    <input 
+                        type="text" 
+                        id="tags" 
+                        class="form-input" 
+                        placeholder="vd: mới, hot, sale"
+                    />
+                    <div class="form-hint">Nhập các tag phân cách bởi dấu phẩy</div>
+                </div>
+
+                <div class="product-info">
+                    <div class="info-row">
+                        <span class="info-label">Ngày tạo:</span>
+                        <span id="createdAt" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Cập nhật lần cuối:</span>
+                        <span id="updatedAt" class="info-value">-</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">💾 Cập nhật</button>
+                    <button type="button" id="cancelBtn" class="btn-cancel">✖️ Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../components/navbar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

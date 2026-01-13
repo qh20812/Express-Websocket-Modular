@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách người dùng</title>
+    <link rel="stylesheet" href="../components/navbar.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="/src/app/users/" class="navbar-brand">
+          🏢 Dashboard
+        </a>
+        
+        <button class="navbar-toggle" id="navbarToggle">
+          ☰
+        </button>
+        
+        <ul class="navbar-menu" id="navbarMenu">
+          <li class="navbar-item">
+            <a href="/src/app/users/" class="navbar-link">
+              👥 Người dùng
+            </a>
+          </li>
+          <li class="navbar-item">
+            <a href="/src/app/products/" class="navbar-link">
+              📦 Sản phẩm
+            </a>
+          </li>
+          <li class="navbar-item">
+            <a href="/src/app/chat/" class="navbar-link">
+              💬 Chat
+            </a>
+          </li>
+          <div class="navbar-divider"></div>
+          <li class="navbar-item">
+            <div class="navbar-user" id="navbarUser">
+              👤 Loading...
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header>
+        <div>
+          <h1>Danh sách người dùng</h1>
+          <div class="user-info-header" id="userInfoHeader"></div>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="btn-refresh">🔄 Làm mới</button>
+          <button id="logoutBtn" class="btn-logout">🚪 Đăng xuất</button>
+        </div>
+      </header>
+
+      <div id="loading" class="loading">Đang tải dữ liệu...</div>
+      <div id="error" class="error" style="display: none;"></div>
+
+      <div class="search-container">
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="🔍 Tìm kiếm theo Email, ID hoặc Tên..."
+        />
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="totalUsers">0</div>
+          <div class="stat-label">Tổng người dùng</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="adminCount">0</div>
+          <div class="stat-label">Quản trị viên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="customerCount">0</div>
+          <div class="stat-label">Khách hàng</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table id="userTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Vai trò</th>
+              <th>Ngày tạo</th>
+              <th>Cập nhật</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="../components/navbar.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="header">
+                <h1>🎉 Đăng ký tài khoản</h1>
+                <p class="subtitle">Tạo tài khoản mới để bắt đầu</p>
+            </div>
+
+            <div id="error" class="error" style="display: none;"></div>
+            <div id="success" class="success" style="display: none;"></div>
+
+            <form id="registerForm" class="register-form">
+                <div class="form-group">
+                    <label for="email">
+                        📧 Email <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="Nhập địa chỉ email"
+                        required
+                        autocomplete="email"
+                    />
+                    <div class="validation-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        🔒 Mật khẩu <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="Nhập mật khẩu"
+                        required
+                        autocomplete="new-password"
+                    />
+                    <div class="password-requirements">
+                        <div class="requirement" id="reqLength">
+                            <span class="icon">○</span> Ít nhất 6 ký tự
+                        </div>
+                        <div class="requirement" id="reqUppercase">
+                            <span class="icon">○</span> Có chữ hoa
+                        </div>
+                        <div class="requirement" id="reqSpecial">
+                            <span class="icon">○</span> Có ký tự đặc biệt
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        🔒 Xác nhận mật khẩu <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-input" 
+                        placeholder="Nhập lại mật khẩu"
+                        required
+                        autocomplete="new-password"
+                    />
+                    <div class="validation-message" id="confirmPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">
+                        👤 Vai trò <span class="required">*</span>
+                    </label>
+                    <select id="role" class="form-input" required>
+                        <option value="customer">Khách hàng</option>
+                        <option value="admin">Quản trị viên</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    ✨ Đăng ký
+                </button>
+            </form>
+
+            <div class="footer-links">
+                <p>Đã có tài khoản? <a href="../login/index.html">Đăng nhập ngay</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm</title>
+    <link rel="stylesheet" href="../components/navbar.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/src/app/users/" class="navbar-brand">
+                🏢 Dashboard
+            </a>
+            
+            <button class="navbar-toggle" id="navbarToggle">
+                ☰
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="/src/app/users/" class="navbar-link">
+                        👥 Người dùng
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="/src/app/products/" class="navbar-link">
+                        📦 Sản phẩm
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="/src/app/chat/" class="navbar-link">
+                        💬 Chat
+                    </a>
+                </li>
+                <div class="navbar-divider"></div>
+                <li class="navbar-item">
+                    <div class="navbar-user" id="navbarUser">
+                        👤 Loading...
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>📦 Danh sách sản phẩm</h1>
+                <div class="user-info-header" id="userInfoHeader"></div>
+            </div>
+            <div class="header-actions">
+                <button id="addProductBtn" class="btn-add" style="display: none;">➕ Thêm sản phẩm</button>
+                <button id="refreshBtn" class="btn-refresh">🔄 Làm mới</button>
+                <button id="logoutBtn" class="btn-logout">🚪 Đăng xuất</button>
+            </div>
+        </header>
+
+        <div id="loading" class="loading">Đang tải dữ liệu...</div>
+        <div id="error" class="error" style="display: none;"></div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="🔍 Tìm kiếm theo tên, SKU hoặc mô tả..."
+                />
+            </div>
+            
+            <div class="filter-row">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">Tất cả danh mục</option>
+                </select>
+                
+                <select id="statusFilter" class="filter-select">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Đang bán</option>
+                    <option value="inactive">Ngừng bán</option>
+                </select>
+                
+                <select id="sortFilter" class="filter-select">
+                    <option value="newest">📅 Mới nhất (Ngày tạo)</option>
+                    <option value="price_asc">💵 Giá tăng dần</option>
+                    <option value="price_desc">💰 Giá giảm dần</option>
+                </select>
+
+                <div class="price-filter">
+                    <input type="number" id="minPrice" class="price-input" placeholder="Giá tối thiểu" min="0">
+                    <span>-</span>
+                    <input type="number" id="maxPrice" class="price-input" placeholder="Giá tối đa" min="0">
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalProducts">0</div>
+                <div class="stat-label">Tổng sản phẩm</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeProducts">0</div>
+                <div class="stat-label">Đang bán</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="inactiveProducts">0</div>
+                <div class="stat-label">Ngừng bán</div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Thêm sản phẩm mới</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sku">SKU <span class="required">*</span></label>
+                        <input type="text" id="sku" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Tên sản phẩm <span class="required">*</span></label>
+                        <input type="text" id="title" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Mô tả <span class="required">*</span></label>
+                    <textarea id="description" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Giá <span class="required">*</span></label>
+                        <input type="number" id="price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currency">Tiền tệ <span class="required">*</span></label>
+                        <select id="currency" required>
+                            <option value="VND">VND</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Danh mục <span class="required">*</span></label>
+                        <input type="text" id="category" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Trạng thái <span class="required">*</span></label>
+                        <select id="status" required>
+                            <option value="active">Đang bán</option>
+                            <option value="inactive">Ngừng bán</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags (ngăn cách bằng dấu phẩy)</label>
+                    <input type="text" id="tags" placeholder="vd: mới, hot, sale">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Hủy</button>
+                    <button type="submit" class="btn-submit" id="submitBtn">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../components/navbar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
